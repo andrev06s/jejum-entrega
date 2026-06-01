@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#36421f" />
+
+  <title>Os 4 Jejuns Bíblicos — Guia interativo</title>
+  <meta name="description" content="Guia digital interativo dos quatro jejuns bíblicos: Daniel, Ester, Elias e Moisés. Com rastreador de dias, diário de oração e versículos." />
+  <meta name="author" content="Os 4 Jejuns Bíblicos" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Os 4 Jejuns Bíblicos — Guia interativo" />
+  <meta property="og:description" content="Os jejuns de Daniel, Ester, Elias e Moisés num único guia prático, com rastreador, diário e versículos." />
+  <meta property="og:locale" content="pt_BR" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%234a5a32'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='32' fill='%23ecdcae'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- HEADER -->
+    <header class="header" role="banner">
+      <div class="header-inner">
+        <a href="#/" class="brand" aria-label="Os 4 Jejuns Bíblicos — início">
+          <span class="brand-mark">✦</span>
+          <span>Os 4 Jejuns</span>
+        </a>
+        <button id="btn-menu" class="icon-btn" aria-label="Abrir menu" aria-controls="drawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main id="app-main" role="main"></main>
+
+  </div>
+
+  <!-- FAB do tracker ativo -->
+  <a href="#/tracker" id="fab-tracker" class="fab-tracker" style="display:none;"></a>
+
+  <!-- DRAWER -->
+  <div id="drawer-overlay" class="drawer-overlay" aria-hidden="true"></div>
+  <aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Menu de navegação">
+    <div class="drawer-header">
+      <span class="drawer-title">Navegação</span>
+      <button id="btn-close-drawer" class="icon-btn" aria-label="Fechar menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="6" y1="6" x2="18" y2="18"/>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <nav id="menu-list"></nav>
+  </aside>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

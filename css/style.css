@@ -1,0 +1,1059 @@
+/* ============================================================
+   Os 4 Jejuns Bíblicos — Design System
+   Estética: premium, sóbria, espiritual.
+   Paleta: areia, oliva profundo, dourado suave, marrom, off-white.
+   ============================================================ */
+
+/* ---------- TOKENS ---------- */
+:root {
+  --bg: #f7f2e6;
+  --bg-elevated: #ffffff;
+  --bg-paper: #f3ebd7;
+  --ink: #1f1a12;
+  --ink-soft: #4f4332;
+  --ink-mute: #8a7b62;
+  --olive: #475939;
+  --olive-deep: #2f3a23;
+  --olive-soft: #7d8c63;
+  --gold: #a47a3a;
+  --gold-soft: #cfa867;
+  --gold-pale: #f0dfae;
+  --sand: #ddc99e;
+  --sand-light: #eee2c4;
+  --brown: #6b5436;
+  --border: rgba(31, 26, 18, 0.14);
+  --border-soft: rgba(31, 26, 18, 0.07);
+  --shadow-sm: 0 1px 2px rgba(31, 26, 18, 0.04);
+  --shadow-md: 0 8px 24px -10px rgba(31, 26, 18, 0.18);
+  --shadow-lg: 0 24px 50px -22px rgba(31, 26, 18, 0.3);
+
+  --serif: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --max-w: 760px;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- RESET ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(176, 137, 71, 0.04), transparent 50%),
+    radial-gradient(circle at 80% 100%, rgba(74, 90, 50, 0.04), transparent 50%);
+  line-height: 1.55;
+  font-size: 16px;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+ul { list-style: none; }
+
+/* ---------- TIPOGRAFIA ---------- */
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; line-height: 1.15; color: var(--ink); letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); }
+h2 { font-size: clamp(1.6rem, 4.5vw, 2.25rem); }
+h3 { font-size: 1.4rem; }
+h4 { font-size: 1.15rem; }
+p { color: var(--ink-soft); }
+em, .italic { font-style: italic; }
+
+.eyebrow {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+  display: inline-block;
+}
+
+.ornament {
+  font-family: var(--serif);
+  color: var(--gold);
+  font-size: 1.5rem;
+  letter-spacing: 1em;
+  text-align: center;
+  margin: 1.5rem 0;
+  user-select: none;
+}
+
+/* ---------- LAYOUT ---------- */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+main {
+  flex: 1;
+  padding: 1.5rem 0 5rem;
+  animation: fadeUp 0.4s var(--ease);
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- HEADER ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(245, 239, 226, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-soft);
+}
+.header-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1;
+}
+.brand-mark {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--olive);
+  color: var(--gold-pale);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-size: 0.95rem;
+}
+.icon-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  transition: background 200ms var(--ease);
+}
+.icon-btn:hover, .icon-btn:focus { background: var(--sand-light); }
+.icon-btn svg { width: 22px; height: 22px; }
+
+/* ---------- DRAWER (MENU) ---------- */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(42, 34, 24, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms var(--ease);
+  z-index: 99;
+}
+.drawer-overlay.open { opacity: 1; pointer-events: auto; }
+
+.drawer {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  width: min(320px, 86vw);
+  background: var(--bg-elevated);
+  border-left: 1px solid var(--border-soft);
+  transform: translateX(100%);
+  transition: transform 320ms var(--ease);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+}
+.drawer.open { transform: translateX(0); }
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+.drawer-title {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+.drawer nav { padding: 0.75rem 0.5rem; overflow-y: auto; flex: 1; }
+.drawer nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius);
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  transition: background 200ms var(--ease), color 200ms var(--ease);
+}
+.drawer nav a:hover,
+.drawer nav a.active {
+  background: var(--sand-light);
+  color: var(--ink);
+}
+.drawer nav a .nav-icon {
+  width: 22px;
+  text-align: center;
+  color: var(--olive);
+  font-family: var(--serif);
+  font-size: 1.05rem;
+}
+.drawer-section-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  padding: 1.25rem 1rem 0.5rem;
+}
+
+/* ---------- BOTÕES ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.95rem 1.5rem;
+  border-radius: var(--radius);
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-align: center;
+  line-height: 1.2;
+  transition: transform 220ms var(--ease), background 220ms var(--ease), box-shadow 220ms var(--ease), color 220ms var(--ease);
+  border: 1px solid transparent;
+}
+.btn-primary {
+  background: var(--olive);
+  color: var(--bg-elevated);
+  box-shadow: var(--shadow-md);
+}
+.btn-primary:hover { background: var(--olive-deep); transform: translateY(-2px); }
+.btn-secondary {
+  background: transparent;
+  color: var(--olive-deep);
+  border-color: var(--border);
+}
+.btn-secondary:hover { background: var(--sand-light); }
+.btn-gold {
+  background: var(--gold);
+  color: var(--bg-elevated);
+}
+.btn-gold:hover { background: var(--brown); }
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-soft);
+  padding: 0.6rem 0.9rem;
+}
+.btn-ghost:hover { color: var(--ink); }
+.btn-full { width: 100%; }
+.btn-lg { padding: 1.1rem 1.75rem; font-size: 1rem; }
+.btn-sm { padding: 0.55rem 0.95rem; font-size: 0.85rem; }
+
+/* ---------- CARDS ---------- */
+.card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  transition: transform 250ms var(--ease), box-shadow 250ms var(--ease), border-color 250ms var(--ease);
+}
+.card:hover { box-shadow: var(--shadow-md); border-color: var(--border); }
+.card-paper {
+  background: var(--bg-paper);
+  border-color: var(--sand);
+}
+
+/* ---------- VERSÍCULO ---------- */
+.verse {
+  border-left: 2px solid var(--gold);
+  padding: 0.75rem 0 0.75rem 1.25rem;
+  margin: 1.5rem 0;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.verse-ref {
+  display: block;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 0.6rem;
+}
+
+/* ---------- TELA: CAPA / HOME ---------- */
+.cover {
+  text-align: center;
+  padding: 3.5rem 1rem 1rem;
+  position: relative;
+}
+.cover-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: var(--olive);
+  color: var(--gold-pale);
+  margin-bottom: 2rem;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  box-shadow: 0 0 0 10px rgba(74, 90, 50, 0.08);
+}
+.cover h1 {
+  font-size: clamp(2.4rem, 8vw, 3.6rem);
+  margin-bottom: 0.5rem;
+}
+.cover-sub {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+  max-width: 480px;
+  margin: 0.5rem auto 0;
+}
+.cover .verse {
+  border-left: 0;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  padding: 1.25rem 1rem;
+  margin: 2.5rem auto;
+  max-width: 520px;
+  text-align: center;
+}
+.cover .verse-ref { text-align: center; }
+.cover-cta { margin-top: 2rem; }
+
+/* ---------- WELCOME / SECTION HEADER ---------- */
+.section-head {
+  text-align: center;
+  padding: 1rem 0 2rem;
+}
+.section-head h1 {
+  margin-bottom: 0.5rem;
+}
+.section-head p {
+  max-width: 520px;
+  margin: 0 auto;
+  color: var(--ink-soft);
+}
+.note {
+  background: var(--bg-paper);
+  border: 1px solid var(--sand);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  margin: 1.5rem 0;
+}
+.note strong { color: var(--ink); font-weight: 600; }
+.note-warn {
+  background: #faf0db;
+  border-color: var(--gold-soft);
+}
+
+/* ---------- CARDS DOS 4 JEJUNS ---------- */
+.fast-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+@media (min-width: 640px) { .fast-grid { grid-template-columns: 1fr 1fr; } }
+
+.fast-card {
+  position: relative;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: transform 250ms var(--ease), box-shadow 250ms var(--ease), border-color 250ms var(--ease);
+  overflow: hidden;
+}
+.fast-card::before {
+  content: "";
+  position: absolute;
+  top: 0; right: 0;
+  width: 60px; height: 60px;
+  background:
+    radial-gradient(circle at top right, var(--gold-pale), transparent 70%);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.fast-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--gold-soft);
+}
+.fast-card-orn {
+  color: var(--gold);
+  font-size: 1.3rem;
+  font-family: var(--serif);
+}
+.fast-card-name {
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  color: var(--ink);
+  line-height: 1;
+}
+.fast-card-duration {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--olive);
+  font-weight: 500;
+  margin-top: 0.15rem;
+}
+.fast-card-tag {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+.fast-card-desc {
+  font-size: 0.9rem;
+  color: var(--ink-mute);
+  margin-top: 0.5rem;
+  flex: 1;
+}
+.fast-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-soft);
+}
+.fast-card-verse {
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+}
+.fast-card-arrow { color: var(--olive); }
+
+/* ---------- DETALHE DO JEJUM ---------- */
+.fast-detail-head {
+  text-align: center;
+  padding: 1rem 0 1.5rem;
+}
+.fast-detail-head .fast-card-orn { font-size: 1.8rem; }
+.fast-detail-head h1 { font-size: clamp(2.5rem, 8vw, 3.5rem); margin: 0.25rem 0; }
+.fast-detail-head .fast-card-tag { font-size: 1.15rem; }
+.fast-detail-head .fast-card-duration {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--olive-soft);
+  border-radius: 999px;
+  background: rgba(74, 90, 50, 0.06);
+}
+
+.detail-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+  margin: 1rem 0 2rem;
+}
+
+/* ---------- TABS ---------- */
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  margin: 1rem 0 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-soft);
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex-shrink: 0;
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius);
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  transition: background 200ms var(--ease), color 200ms var(--ease);
+}
+.tab:hover { background: var(--sand-light); color: var(--ink); }
+.tab.active {
+  background: var(--olive);
+  color: var(--bg-elevated);
+}
+.tab-panel { display: none; animation: fadeUp 0.3s var(--ease); }
+.tab-panel.active { display: block; }
+.tab-panel h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.85rem;
+}
+.tab-panel p { margin-bottom: 0.85rem; }
+
+/* ---------- LISTAS (food / preparation / breaking) ---------- */
+.list-block { margin: 1rem 0 1.25rem; }
+.list-block h3 {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--olive);
+  font-weight: 600;
+  margin-bottom: 0.65rem;
+}
+.list-block h3.eat   { color: var(--olive); }
+.list-block h3.drink { color: var(--gold); }
+.list-block h3.avoid { color: #a8554a; }
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px dashed var(--border-soft);
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+.list li:last-child { border-bottom: 0; }
+.list-bullet {
+  flex-shrink: 0;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  margin-top: 0.55rem;
+}
+.list-cross {
+  color: #a8554a;
+  font-weight: 600;
+  width: 16px;
+  text-align: center;
+  margin-top: 0.05rem;
+  flex-shrink: 0;
+}
+
+/* ---------- TIMELINE / CRONOGRAMA ---------- */
+.timeline { position: relative; padding-left: 1.5rem; margin-top: 1rem; }
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px; top: 8px; bottom: 8px;
+  width: 2px;
+  background: var(--gold-soft);
+}
+.timeline-item {
+  position: relative;
+  padding: 0 0 1.75rem 0.5rem;
+}
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -1.5rem;
+  top: 6px;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--gold);
+}
+.timeline-phase {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  color: var(--ink);
+  margin-bottom: 0.15rem;
+}
+.timeline-days {
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--olive);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+.timeline-focus { color: var(--ink-soft); margin-bottom: 0.5rem; }
+.timeline-tip {
+  font-size: 0.88rem;
+  color: var(--ink-mute);
+  font-style: italic;
+  border-left: 2px solid var(--gold-soft);
+  padding-left: 0.85rem;
+}
+
+/* ---------- ORAÇÃO ---------- */
+.prayer-box {
+  background: var(--bg-paper);
+  border: 1px solid var(--sand);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.5rem;
+  position: relative;
+  margin: 1rem 0;
+}
+.prayer-box::before {
+  content: "”";
+  position: absolute;
+  top: -0.25rem; left: 0.85rem;
+  font-family: var(--serif);
+  font-size: 4rem;
+  color: var(--gold-soft);
+  line-height: 1;
+}
+.prayer-text {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  position: relative;
+  z-index: 1;
+}
+.prayer-title {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 0.85rem;
+}
+.copy-row { display: flex; justify-content: flex-end; margin-top: 1rem; }
+
+/* ---------- TRACKER ---------- */
+.tracker-head {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.tracker-fast-name {
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  color: var(--ink);
+}
+.tracker-day {
+  font-family: var(--serif);
+  font-size: 3.5rem;
+  color: var(--olive);
+  line-height: 1;
+  margin: 0.5rem 0 0.25rem;
+}
+.tracker-day-sub {
+  font-size: 0.85rem;
+  color: var(--ink-mute);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.tracker-nav {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.progress {
+  height: 8px;
+  background: var(--sand-light);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 1rem 0 0.5rem;
+}
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--olive) 100%);
+  border-radius: 999px;
+  transition: width 400ms var(--ease);
+}
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--ink-mute);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.checklist {
+  margin: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.15rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 200ms var(--ease), border-color 200ms var(--ease);
+}
+.check-item:hover { background: var(--bg-paper); border-color: var(--border); }
+.check-box {
+  flex-shrink: 0;
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  border: 2px solid var(--olive-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  transition: all 200ms var(--ease);
+}
+.check-item.checked .check-box {
+  background: var(--olive);
+  border-color: var(--olive);
+}
+.check-item.checked .check-box::after {
+  content: "✓";
+  color: var(--gold-pale);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.check-text { font-size: 0.95rem; color: var(--ink-soft); }
+.check-item.checked .check-text { color: var(--ink); }
+
+.tracker-verse {
+  background: var(--bg-paper);
+  border: 1px solid var(--sand);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.tracker-start {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+.tracker-start h2 { margin-bottom: 0.75rem; }
+.tracker-start p { color: var(--ink-soft); max-width: 460px; margin: 0 auto 1.5rem; }
+.date-input {
+  width: 100%;
+  max-width: 240px;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+.select-input {
+  width: 100%;
+  max-width: 320px;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+/* ---------- DIÁRIO ---------- */
+.journal-entry {
+  width: 100%;
+  min-height: 180px;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  color: var(--ink);
+  line-height: 1.55;
+  resize: vertical;
+  transition: border-color 200ms var(--ease);
+}
+.journal-entry:focus {
+  outline: none;
+  border-color: var(--olive);
+  background: var(--bg-paper);
+}
+.journal-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--ink-mute);
+  margin-top: 0.5rem;
+}
+.journal-save-status { font-style: italic; }
+
+.journal-list { margin-top: 2rem; }
+.journal-list h3 { margin-bottom: 0.75rem; }
+.journal-prev {
+  padding: 1rem 1.25rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  margin-bottom: 0.6rem;
+}
+.journal-prev-day {
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.4rem;
+}
+.journal-prev-text {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+/* ---------- BIBLIOTECA DE ORAÇÕES ---------- */
+.prayers-list { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 1.5rem; }
+
+/* ---------- RECEITAS ---------- */
+.recipe { margin-bottom: 1.5rem; }
+.recipe-name {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  color: var(--ink);
+  margin-bottom: 0.25rem;
+}
+.recipe-desc {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  margin-bottom: 0.6rem;
+}
+.recipe-ing { margin-left: 1rem; }
+.recipe-ing li {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  padding: 0.25rem 0;
+  list-style: "—  ";
+}
+
+/* ---------- VERSÍCULO DO DIA ---------- */
+.verse-of-day {
+  text-align: center;
+  background: linear-gradient(180deg, var(--bg-paper) 0%, var(--bg-elevated) 100%);
+  border: 1px solid var(--sand);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 1.5rem;
+  margin-top: 1rem;
+}
+.verse-of-day .ornament { margin: 0 0 1rem; }
+.verse-of-day .verse {
+  border: 0;
+  padding: 0;
+  font-size: 1.4rem;
+  text-align: center;
+  margin: 0 0 1rem;
+}
+.verse-of-day .verse-ref { text-align: center; }
+.verse-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+/* ---------- CERTIFICADO ---------- */
+.certificate {
+  position: relative;
+  background: var(--bg-elevated);
+  border: 1px double var(--gold);
+  outline: 1px solid var(--gold-soft);
+  outline-offset: 6px;
+  padding: 3rem 2rem;
+  text-align: center;
+  margin: 2rem 0;
+  border-radius: 4px;
+}
+.certificate-mark {
+  display: inline-flex;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--olive);
+  color: var(--gold-pale);
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+.certificate-eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+}
+.certificate h1 {
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  margin-bottom: 0.5rem;
+}
+.certificate p { color: var(--ink-soft); margin-bottom: 1rem; }
+.certificate .verse {
+  border: 0;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  padding: 1rem;
+  margin: 1.5rem auto;
+  max-width: 480px;
+  text-align: center;
+}
+.certificate .verse-ref { text-align: center; }
+.certificate-date {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--ink-mute);
+  margin-top: 1.5rem;
+}
+.cert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+  background: var(--olive-deep);
+  color: var(--gold-pale);
+  padding: 2rem 0;
+  margin-top: auto;
+}
+.footer-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  text-align: center;
+}
+.footer .guarantee {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(236, 220, 174, 0.3);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  margin-bottom: 1rem;
+  letter-spacing: 0.05em;
+}
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  font-size: 0.85rem;
+  margin: 0.75rem 0;
+  flex-wrap: wrap;
+}
+.footer-links a { color: var(--gold-pale); transition: color 200ms var(--ease); }
+.footer-links a:hover { color: var(--gold-soft); }
+.footer-note {
+  font-size: 0.75rem;
+  color: rgba(236, 220, 174, 0.55);
+  font-style: italic;
+  max-width: 520px;
+  margin: 0.75rem auto 0;
+  line-height: 1.5;
+}
+
+/* ---------- FAB ACTIVE TRACKER ---------- */
+.fab-tracker {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 40;
+  background: var(--olive);
+  color: var(--gold-pale);
+  padding: 0.85rem 1.15rem;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: var(--shadow-lg);
+  transition: transform 220ms var(--ease);
+}
+.fab-tracker:hover { transform: translateY(-3px); }
+.fab-tracker .pulse {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--gold-soft);
+  box-shadow: 0 0 0 4px rgba(214, 184, 120, 0.35);
+  animation: pulse 1.6s infinite;
+}
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  60% { transform: scale(1.2); opacity: 0.5; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ---------- UTIL ---------- */
+.flex { display: flex; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 0.75rem; }
+.center { text-align: center; }
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mt-4 { margin-top: 2rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-3 { margin-bottom: 1.5rem; }
+.muted { color: var(--ink-mute); }
+
+/* ---------- PRINT (certificado) ---------- */
+@media print {
+  .header, .footer, .fab-tracker, .cert-actions, .drawer, .drawer-overlay {
+    display: none !important;
+  }
+  body { background: white; }
+  main { padding: 0; }
+  .certificate { border-color: #b08947; box-shadow: none; }
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 480px) {
+  .container { padding: 0 1rem; }
+  .card { padding: 1.25rem; }
+  .cover { padding: 2rem 0.5rem 0.5rem; }
+  .tracker-day { font-size: 3rem; }
+}
